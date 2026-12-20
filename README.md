@@ -1,29 +1,80 @@
-# Welcome to your Lovable project
+# AUREN — luxury watch e-commerce demonstration
 
-This project was built with [Lovable](https://lovable.dev).
+AUREN is a **fictional** watch house. This repository is a non-commercial demonstration of
+UI/UX design, front-end engineering and e-commerce flows. Nothing is for sale, no payment is
+taken and no personal data leaves the browser. Product photography was AI-generated for the concept.
 
-## Build with Lovable
+## Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Homepage with cinematic opener, interactive "choose a dial" selector, editorial sections,
+  craftsmanship accordion, campaign section and a simulated newsletter form
+- Catalogue (`/watches`) with search, collection filter and price sort, all held in the URL
+- Product pages (`/watches/:slug`) with gallery, variants, quantity, add to bag, wishlist and related watches
+- Bag drawer and bag page, wishlist, both persisted in `localStorage`
+- Demonstration checkout and order confirmation (clearly labelled, pre-filled with fictional details)
+- About / craftsmanship and Contact & FAQ pages (contact form is simulated)
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Stack
 
-## Development
+React 19 · TypeScript (strict) · Vite · TanStack Start / Router (file-based routes, SSR) ·
+Tailwind CSS v4 · shadcn/ui primitives (Radix) · Vitest. No database, auth, payments or paid APIs.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Run locally
+
+Requires [Bun](https://bun.sh) (a `bun.lock` is committed). npm also works.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev      # http://localhost:8080
+bun run test     # unit tests (bag, wishlist, catalogue logic)
+bun run lint
+bun run build
 ```
 
-## Built with
+No environment variables are required, so there is no `.env.example`.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Structure
+
+```
+src/
+  assets/            *.asset.json pointers to CDN-hosted images
+  components/site/   header, footer, bag drawer, product card, shared page pieces
+  components/ui/     shadcn/ui primitives
+  data/products.ts   collections + product catalogue (single source of truth)
+  hooks/use-shop.tsx bag + wishlist context with localStorage persistence
+  lib/shop.ts        pure bag / wishlist / catalogue logic (unit tested)
+  lib/orders.ts      last simulated order (browser only)
+  routes/            one file per page (TanStack file routes)
+  styles.css         design tokens (colour, type) and custom utilities
+  test/              Vitest tests
+```
+
+## Design system
+
+Tokens live in `src/styles.css`: ivory `#F5F1E8`, charcoal `#141414`, bronze `#A18A65`, stone `#777772`
+(expressed in oklch). Stone and bronze each have a slightly deeper text variant so small text meets
+AA contrast on ivory. Headings use Cormorant Garamond, interface text uses Manrope (Google Fonts).
+Corners are square throughout.
+
+## Deployment
+
+The project is configured for Lovable hosting (Cloudflare Workers via `@lovable.dev/vite-tanstack-config`).
+
+**Vercel is not yet configured.** To deploy there, switch the build to TanStack Start's Vercel/Nitro
+target in `vite.config.ts` and verify `bun run build` output; this has not been done or tested.
+
+Images are referenced through `/__l5e/assets-v1/...` URLs served by Lovable. For hosting elsewhere,
+download the images, place them in `public/` and update the `src` values in `src/data/products.ts`
+and the page files that import `*.asset.json`.
+
+## Known limitations
+
+- Checkout, newsletter and contact forms are simulations by design
+- No sitemap or canonical URLs yet (no production domain)
+- Scroll reveals use CSS scroll-driven animations; browsers without support show content statically
+- Not audited with automated accessibility or performance tooling
+
+## Possible next steps
+
+Vercel adapter, self-hosted images and fonts, sitemap + canonical URLs, mobile sticky add-to-bag bar,
+end-to-end tests.
